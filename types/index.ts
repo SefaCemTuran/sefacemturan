@@ -1,7 +1,7 @@
 export interface PrivacyPolicy {
   id: string;
   title: string;
-  content: string;
+  mdx: string;
   version: string;
   updatedAt: string;
   isActive: boolean;
