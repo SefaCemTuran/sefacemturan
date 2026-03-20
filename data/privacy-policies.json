@@ -1,5 +1,13 @@
 [
-{
+  {
+    "id": "debtly",
+    "title": "Gizlilik Politikası – Debtly",
+    "mdx": "privacy-debtly",
+    "version": "1.0",
+    "updatedAt": "2026-03-20",
+    "isActive": true
+  },
+  {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
     "title": "Privacy Policy – WikiShorts",
     "mdx": "privacy-wikishorts",
