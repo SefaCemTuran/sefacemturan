@@ -15,12 +15,20 @@
     "updatedAt": "2026-02-25",
     "isActive": true
   },
-  {
-    "id": "photo-cleaner-magicswipe-2026",
-    "title": "Privacy Policy – Photo Cleaner – MagicSwipe",
-    "mdx": "privacy-photo-cleaner",
-    "version": "1.0",
-    "updatedAt": "2026-03-12",
-    "isActive": true
-  }
+    {
+      "id": "photo-cleaner-magicswipe-2026",
+      "title": "Privacy Policy – Photo Cleaner – MagicSwipe",
+      "mdx": "privacy-photo-cleaner",
+      "version": "1.0",
+      "updatedAt": "2026-03-12",
+      "isActive": true
+    },
+    {
+      "id": "lotus-dhikr-counter-tasbih",
+      "title": "Privacy Policy – Lotus: Dhikr Counter & Tasbih",
+      "mdx": "privacy-lotus",
+      "version": "1.0",
+      "updatedAt": "2026-05-04",
+      "isActive": true
+    }
 ]
