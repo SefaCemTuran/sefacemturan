@@ -5,7 +5,36 @@
     "mdx": "privacy-debtly",
     "version": "1.0",
     "updatedAt": "2026-03-20",
-    "isActive": true
+    "isActive": true,
+    "companyName": "Debtly",
+    "language": "TR",
+    "status": "Active",
+    "effectiveDate": "2026-03-20",
+    "contactEmail": "sefa1cem@gmail.com",
+    "tldr": [
+      "Verileriniz cihazınızda saklanır, sunucularımıza gönderilmez",
+      "Analitik takip veya reklam gösterimi yapılmamaktadır",
+      "iCloud senkronizasyonu opsiyoneldir ve Apple altyapısı ile çalışır",
+      "Uygulama içi satın alımlar Apple tarafından işlenir"
+    ],
+    "highlights": [
+      "Merkezi sunucuya kişisel veri toplanmaz",
+      "Analitik ve reklam takibi bulunmamaktadır",
+      "iCloud senkronizasyonu kullanıcı tercihine bağlıdır",
+      "Uygulama içi satın alımlar Apple üzerinden işlenir",
+      "Veriler kullanıcı silene kadar cihazda saklanır"
+    ],
+    "dataCategories": ["device", "financial", "icloud", "notifications"],
+    "thirdPartyServices": ["Apple iCloud", "Apple In-App Purchase"],
+    "userRights": [
+      "Verilerinize erişim hakkı",
+      "Verilerin düzeltilmesini isteme hakkı",
+      "Verilerin silinmesini isteme hakkı",
+      "İşlemenin sınırlandırılmasını talep etme hakkı",
+      "Veri taşınabilirliği hakkı",
+      "İtiraz hakkı",
+      "Veri koruma otoritesine şikayette bulunma hakkı"
+    ]
   },
   {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -13,22 +42,105 @@
     "mdx": "privacy-wikishorts",
     "version": "1.0",
     "updatedAt": "2026-02-25",
-    "isActive": true
+    "isActive": true,
+    "companyName": "WikiShorts",
+    "language": "EN",
+    "status": "Active",
+    "effectiveDate": "2026-02-25",
+    "contactEmail": "sefa1cem@gmail.com",
+    "tldr": [
+      "Your data stays on your device — we don't collect it on our servers",
+      "No analytics tracking or advertising is used",
+      "In-app purchases are handled by Apple",
+      "You can delete all your data by removing the app"
+    ],
+    "highlights": [
+      "No personal data is collected on central servers",
+      "No analytics or ad tracking is implemented",
+      "In-app purchases processed through Apple",
+      "Data remains on-device unless user enables iCloud"
+    ],
+    "dataCategories": ["device", "content", "notifications"],
+    "thirdPartyServices": ["Apple In-App Purchase"],
+    "userRights": [
+      "Right to access your data",
+      "Right to request data correction",
+      "Right to request data deletion",
+      "Right to restrict processing",
+      "Right to data portability",
+      "Right to object",
+      "Right to lodge a complaint with a data protection authority"
+    ]
   },
-    {
-      "id": "photo-cleaner-magicswipe-2026",
-      "title": "Privacy Policy – Photo Cleaner – MagicSwipe",
-      "mdx": "privacy-photo-cleaner",
-      "version": "1.0",
-      "updatedAt": "2026-03-12",
-      "isActive": true
-    },
-    {
-      "id": "lotus-dhikr-counter-tasbih",
-      "title": "Privacy Policy – Lotus: Dhikr Counter & Tasbih",
-      "mdx": "privacy-lotus",
-      "version": "1.0",
-      "updatedAt": "2026-05-04",
-      "isActive": true
-    }
+  {
+    "id": "photo-cleaner-magicswipe-2026",
+    "title": "Privacy Policy – Photo Cleaner – MagicSwipe",
+    "mdx": "privacy-photo-cleaner",
+    "version": "1.0",
+    "updatedAt": "2026-03-12",
+    "isActive": true,
+    "companyName": "Photo Cleaner",
+    "language": "EN",
+    "status": "Active",
+    "effectiveDate": "2026-03-12",
+    "contactEmail": "sefa1cem@gmail.com",
+    "tldr": [
+      "Photos are processed on-device — never uploaded to any server",
+      "No analytics, tracking, or advertising is used",
+      "In-app purchases are processed by Apple",
+      "Delete the app to remove all data"
+    ],
+    "highlights": [
+      "All photo processing happens on-device",
+      "No personal data is collected or transmitted",
+      "No analytics or ad SDKs are integrated",
+      "In-app purchases processed through Apple",
+      "Photo library access requires explicit permission"
+    ],
+    "dataCategories": ["device", "photos", "notifications"],
+    "thirdPartyServices": ["Apple In-App Purchase"],
+    "userRights": [
+      "Right to access your data",
+      "Right to request data correction",
+      "Right to request data deletion",
+      "Right to restrict processing",
+      "Right to data portability",
+      "Right to object",
+      "Right to lodge a complaint with a data protection authority"
+    ]
+  },
+  {
+    "id": "lotus-dhikr-counter-tasbih",
+    "title": "Privacy Policy – Lotus: Dhikr Counter & Tasbih",
+    "mdx": "privacy-lotus",
+    "version": "1.0",
+    "updatedAt": "2026-05-04",
+    "isActive": true,
+    "companyName": "Lotus",
+    "language": "EN",
+    "status": "Active",
+    "effectiveDate": "2026-05-04",
+    "contactEmail": "sefa1cem@gmail.com",
+    "tldr": [
+      "Your dhikr counts and preferences stay on your device",
+      "No personal data is collected or sent to any server",
+      "No analytics, advertising, or tracking is used",
+      "Delete the app to remove all data"
+    ],
+    "highlights": [
+      "All data is stored locally on-device",
+      "No personal data collection or transmission",
+      "No analytics or advertising SDKs",
+      "No account or sign-up required"
+    ],
+    "dataCategories": ["device", "preferences"],
+    "thirdPartyServices": [],
+    "userRights": [
+      "Right to access your data",
+      "Right to request data deletion",
+      "Right to restrict processing",
+      "Right to data portability",
+      "Right to lodge a complaint with a data protection authority"
+    ]
+  }
 ]

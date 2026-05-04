@@ -4,114 +4,163 @@
 @theme {
   --spacing: 0.25rem;
   --color-primary: #171717;
+  
+  --font-serif: var(--font-lora), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-paper: #FAFAF8;
+  --navy: #1B2A4A;
+  --navy-light: #E8EDF5;
+  --amber: #F5A623;
+  --amber-light: #FEF3C7;
+  
+  --background: var(--bg-paper);
+  --foreground: #1A1A1A;
+  --text-secondary: #6B7280;
+  --border: #E5E7EB;
+  --sidebar-bg: #FFFFFF;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-paper: #0F172A; /* Slate 900 */
+    --navy: #60A5FA; /* Blue 400 */
+    --navy-light: #1E293B; /* Slate 800 */
+    --amber: #FBBF24; /* Amber 400 */
+    --amber-light: #78350F; /* Amber 900 */
+    
+    --background: var(--bg-paper);
+    --foreground: #F8FAFC; /* Slate 50 */
+    --text-secondary: #94A3B8; /* Slate 400 */
+    --border: #334155; /* Slate 700 */
+    --sidebar-bg: #1E293B; /* Slate 800 */
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  font-family: var(--font-serif);
 }
 
-.prose {
+/* Legal Document Typography */
+.prose-legal {
   color: var(--foreground);
-  max-width: 65ch;
+  max-width: none;
+  font-family: var(--font-serif);
+  line-height: 1.8;
+  font-size: 1.05rem;
 }
 
-.prose h1,
-.prose h2,
-.prose h3,
-.prose h4 {
-  color: var(--foreground);
-  margin-top: 2em;
-  margin-bottom: 0.5em;
+.prose-legal h1,
+.prose-legal h2,
+.prose-legal h3,
+.prose-legal h4 {
+  color: var(--navy);
+  font-family: var(--font-display);
   font-weight: 700;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 100px; /* For scroll-spy spacing */
 }
 
-.prose h1 {
-  font-size: 2.25em;
+.prose-legal h1 {
+  font-size: 2.5em;
   margin-top: 0;
+  margin-bottom: 1em;
 }
 
-.prose h2 {
-  font-size: 1.5em;
-  border-bottom: 1px solid #e5e7eb;
-  padding-bottom: 0.3em;
+.prose-legal h2 {
+  font-size: 1.75em;
+  margin-top: 2.5em;
+  margin-bottom: 1em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5em;
+  position: relative;
 }
 
-.prose p {
+/* Decorative section numbers can be added via pseudo-elements if desired, but we'll use actual content in MDX or component */
+
+.prose-legal h3 {
+  font-size: 1.35em;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+}
+
+.prose-legal p {
   margin-top: 1.25em;
   margin-bottom: 1.25em;
-  line-height: 1.7;
 }
 
-.prose ul,
-.prose ol {
+.prose-legal ul,
+.prose-legal ol {
   margin-top: 1.25em;
   margin-bottom: 1.25em;
   padding-left: 1.5em;
 }
 
-.prose li {
+.prose-legal li {
   margin-top: 0.5em;
   margin-bottom: 0.5em;
 }
 
-.prose a {
-  color: #2563eb;
+/* Links with hover anchor icon effect */
+.prose-legal a {
+  color: var(--navy);
   text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+  transition: all 0.2s ease;
+  font-weight: 500;
 }
 
-.prose strong {
+.prose-legal a:hover {
+  color: var(--amber);
+  text-decoration-color: var(--amber);
+}
+
+/* Callout Blocks */
+.prose-legal blockquote {
+  margin: 2em 0;
+  padding: 1.5em;
+  background-color: var(--amber-light);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: normal;
   color: var(--foreground);
-  font-weight: 600;
 }
 
-.prose hr {
-  border-color: #e5e7eb;
+.prose-legal blockquote p {
+  margin: 0;
+}
+
+.prose-legal blockquote p + p {
+  margin-top: 1em;
+}
+
+.prose-legal strong {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.prose-legal hr {
+  border-color: var(--border);
   margin: 3em 0;
 }
 
-.prose code {
-  background-color: #f3f4f6;
-  padding: 0.2em 0.4em;
-  border-radius: 0.25em;
-  font-size: 0.875em;
+/* Scrollbar for TOC */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
-.prose pre {
-  background-color: #1f2937;
-  color: #f3f4f6;
-  padding: 1em;
-  border-radius: 0.5em;
-  overflow-x: auto;
-  margin: 1.5em 0;
-}
-
-@media (prefers-color-scheme: dark) {
-  .prose a {
-    color: #60a5fa;
-  }
-  
-  .prose code {
-    background-color: #374151;
-  }
-  
-  .prose h2 {
-    border-color: #374151;
-  }
-  
-  .prose hr {
-    border-color: #374151;
-  }
+/* Reading Progress Bar Animation */
+@keyframes progress {
+  from { width: 0%; }
+  to { width: 100%; }
 }
