@@ -142,5 +142,42 @@
       "Right to data portability",
       "Right to lodge a complaint with a data protection authority"
     ]
+  },
+  {
+    "id": "duezy",
+    "title": "Privacy Policy – Duezy",
+    "mdx": "privacy-duezy",
+    "version": "1.0",
+    "updatedAt": "2026-08-29",
+    "isActive": true,
+    "companyName": "Duezy",
+    "language": "EN",
+    "status": "Active",
+    "effectiveDate": "2026-08-29",
+    "contactEmail": "sefa1cem@gmail.com",
+    "tldr": [
+      "Your financial entries and contacts stay on your device — we do not operate backend servers",
+      "No analytics tracking or advertising SDKs are used",
+      "In-app purchases and subscriptions are handled securely by Apple",
+      "Live exchange rates query standard currency pairs with no personal data"
+    ],
+    "highlights": [
+      "All ledger entries, counterparties, and avatar photos stored locally via Core Data",
+      "Contacts and camera access used exclusively on-device with zero server uploads",
+      "No analytics, advertising, or cross-app tracking SDKs",
+      "Currency exchange rate lookups transmit only ISO currency codes",
+      "In-app purchases processed through Apple StoreKit"
+    ],
+    "dataCategories": ["device", "financial", "contacts", "camera", "notifications"],
+    "thirdPartyServices": ["Apple In-App Purchase", "Frankfurter Currency API"],
+    "userRights": [
+      "Right to access your data",
+      "Right to request data correction",
+      "Right to request data deletion",
+      "Right to restrict processing",
+      "Right to data portability",
+      "Right to revoke device permissions",
+      "Right to lodge a complaint with a data protection authority"
+    ]
   }
 ]

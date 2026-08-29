@@ -1,0 +1,111 @@
+Bu Gizlilik Politikası, **Duezy** (ayrıca "OweTracker", "Uygulama") mobil uygulamasını kullandığınızda bilgilerinizin nasıl işlendiğini açıklar. Duezy, **Sefa Cem Turan** tarafından geliştirilmiştir.
+
+Gizliliğinize büyük önem veriyoruz. Duezy, **önce gizlilik ve yerel depolama (local-only)** mimarisiyle tasarlanmıştır: girdiğiniz finansal kayıtlar ve kişisel bilgileriniz yalnızca kendi cihazınızda saklanır.
+
+Bu Gizlilik Politikası ile ilgili sorularınız için bizimle iletişime geçebilirsiniz:  
+📧 **[sefa1cem@gmail.com](mailto:sefa1cem@gmail.com)**
+
+---
+
+## 1. Toplanan ve İşlenen Veriler
+
+Duezy, harici bir kullanıcı veri tabanı işletmez ve üyelik / hesap oluşturma zorunluluğu bulunmamaktadır. Kişisel verileriniz hiçbir şekilde toplanmaz, üçüncü şahıslara satılmaz veya kiralanmaz.
+
+### 1.1 Cihazda Saklanan Finansal ve Kayıt Verileri
+Borç, alacak ve paylaşılan harcamaları takip etmek amacıyla uygulamaya girdiğiniz:
+- Kişi profilleri (ad, opsiyonel telefon numarası, profil görseli)
+- Borç ve alacak kayıtları (tutar, tarih, açıklama/not, para birimi, borç yönü)
+- Düzenli/tekrarlayan ödeme kuralları ve hızlı not şablonları
+
+**tamamen kullanıcının kendi cihazında** Apple Core Data ve UserDefaults altyapısı kullanılarak saklanır. Geliştirici olarak bu verilere doğrudan erişimimiz veya sunucularımızda depolama imkanımız yoktur.
+
+### 1.2 Cihaz İzinleri ve Özellikler
+Uygulama, deneyiminizi kolaylaştırmak için aşağıdaki isteğe bağlı cihaz izinlerini talep edebilir:
+
+- **Kişiler / Rehber İzni (`NSContactsUsageDescription`):** İzin verilmesi durumunda, borç/alacak kaydı eklerken cihaz rehberinizdeki kişileri (isim, telefon numarası ve avatar) kolayca seçmenizi sağlar. **Rehber verileriniz yalnızca cihazınızda yerel olarak işlenir;** hiçbir şekilde harici sunuculara yüklenmez veya paylaşılmaz.
+- **Kamera İzni (`NSCameraUsageDescription`):** İzin verilmesi durumunda, kişi veya kullanıcı profili için fotoğraf çekmenizi sağlar. Çekilen fotoğraflar yalnızca cihazınızda işlenir ve yerel olarak depolanır.
+- **Fotoğraf Galerisi:** Profil fotoğrafı seçmek için sistem fotoğraf seçicisi kullanıldığında, seçilen görsel yalnızca yerel olarak işlenir ve cihazda saklanır.
+- **Bildirim İzni:** Yaklaşan veya vadesi geçen ödemeler için cihazınızda yerel bildirim hatırlatıcıları oluşturulabilir. Bu bildirimler iOS tarafından yerel olarak zamanlanır ve harici bir anlık bildirim (push) sunucusu kullanılmaz.
+
+### 1.3 Hesap ve Analitik Verileri
+- **Hesap Sistemi Yoktur:** Uygulamayı kullanmak için kayıt olmanız, e-posta veya parola girmeniz gerekmez.
+- **Analitik Takip Yapılmaz:** Kullanıcı davranışlarını izleyen üçüncü taraf analitik kütüphaneleri (Firebase Analytics, Mixpanel, TelemetryDeck vb.) kullanılmamaktadır.
+- **Reklam Gösterimi Yoktur:** Uygulama içerisinde reklam SDK'ları (Google AdMob vb.) bulunmaz ve pazarlama amaçlı takip (ATT / IDFA) yapılmaz.
+
+---
+
+## 2. Ağ İstekleri ve Üçüncü Taraf Hizmetleri
+
+Duezy, yalnızca uygulamanın temel işlevlerini yerine getirmek amacıyla sınırlı üçüncü taraf servisleriyle etkileşime girer:
+
+### 2.1 Döviz Kurları (Frankfurter API)
+Farklı para birimlerindeki borç ve alacakların ana para biriminize dönüştürülerek toplam bakiye olarak gösterilebilmesi için açık kaynaklı **Frankfurter API** (`https://api.frankfurter.dev`) üzerinden güncel döviz kurları sorgulanır.
+- **İletilen Veri:** İstek sırasında yalnızca standart para birimi kodları (örn. `USD`, `EUR`, `TRY`) sorgulanır.
+- **Kişisel Veri İçermez:** Kişi bilgileri, borç tutarları, notlar veya herhangi bir kişisel veri asla ağ üzerinden gönderilmez.
+- Çekilen kurlar yerel olarak cihazınızda önbelleğe alınır.
+
+### 2.2 Uygulama İçi Satın Alımlar (Apple StoreKit)
+Duezy, isteğe bağlı abonelikler ve ömür boyu erişim paketleri (**Duezy Pro**) sunar.
+- Tüm satın alım ve abonelik işlemleri güvenli bir şekilde **Apple App Store (StoreKit 2)** altyapısı üzerinden gerçekleştirilir.
+- Kredi kartı, banka veya fatura bilgileriniz geliştirici tarafından görülmez ve saklanmaz.
+- Satın alım verileri Apple'ın Gizlilik Politikası'na tabidir: [https://www.apple.com/legal/privacy/](https://www.apple.com/legal/privacy/)
+
+### 2.3 Ülke Bayrak Görselleri (FlagCDN)
+Para birimlerine ait ülke bayrak simgelerinin gösterilmesi amacıyla `flagcdn.com` servisinden statik bayrak görselleri yüklenir. Bu sırada hiçbir kişisel veri paylaşılmaz.
+
+---
+
+## 3. Veri İşlemenin Hukuki Sebepleri (KVKK & GDPR)
+
+Kişisel Verilerin Korunması Kanunu (KVKK) ve GDPR kapsamında veri işleme faaliyetleri:
+- Uygulamanın temel işlevlerinin yerine getirilmesi için **sözleşmenin ifası**,
+- İsteğe bağlı cihaz izinleri (Rehber, Kamera, Bildirimler) bakımından **açık rıza**,
+- Premium üyelik haklarının doğrulanması ve uygulama kararlılığı bakımından **meşru menfaat** dayanaklarına dayanır.
+
+---
+
+## 4. Veri Saklama ve Silme
+
+Merkezi bir sunucu işletilmediği için:
+- Tüm verileriniz cihazınızda sizin kontrolünüz altındadır.
+- Verileriniz, siz uygulama içinden silene veya uygulamayı cihazınızdan kaldırana kadar saklanır.
+- Uygulamayı cihazınızdan sildiğinizde, yerel olarak tutulan tüm kayıtlar ve ayarlar kalıcı olarak silinir.
+
+---
+
+## 5. Veri Güvenliği
+
+Verilerinizin güvenliği, cihazınızın sunduğu donanımsal ve yazılımsal güvenlik mekanizmalarına (cihaz parolası, Face ID / Touch ID, veri şifreleme) dayanır. Verileriniz uzaktaki sunuculara aktarılmadığından harici sızıntı riskleri en aza indirilmiştir.
+
+---
+
+## 6. Çocukların Gizliliği
+
+Duezy, 13 yaşın (veya bulunduğunuz ülkedeki yasal yaş sınırının) altındaki çocuklardan bilerek kişisel veri toplamaz. Uygulama genel kullanıma uygundur ve veri toplamadığı için güvenlidir.
+
+---
+
+## 7. Kullanıcı Hakları
+
+İlgili veri koruma mevzuatları (KVKK / GDPR) uyarınca:
+- Uygulama içerisindeki tüm kayıtlarınıza her zaman doğrudan erişebilir, güncelleyebilir ve silebilirsiniz.
+- Cihaz ayarlarınızdan (`Ayarlar > Duezy`) Rehber, Kamera ve Bildirim izinlerini istediğiniz zaman açıp kapatabilirsiniz.
+
+Gizlilikle ilgili her türlü soru ve talebiniz için:  
+📧 **[sefa1cem@gmail.com](mailto:sefa1cem@gmail.com)**
+
+---
+
+## 8. Politika Değişiklikleri
+
+Bu Gizlilik Politikası zaman zaman güncellenebilir. Herhangi bir değişiklik durumunda güncel metin bu sayfada yayımlanacaktır.
+
+---
+
+## 9. İletişim
+
+Bu politika veya Duezy uygulaması ile ilgili sorularınız için:
+
+**Geliştirici:** Sefa Cem Turan  
+📧 **E-posta:** [sefa1cem@gmail.com](mailto:sefa1cem@gmail.com)  
+🌐 **Web Sitesi:** [https://sefacemturan.com](https://sefacemturan.com)
