@@ -27,11 +27,11 @@ An openly documented dataset of 1,000 simulated medical student records, designe
 
 [Dataset on Kaggle](https://www.kaggle.com/datasets/rektwild/medical-student-performance-1k-synthetic-dataset) · [Analysis notebook](https://www.kaggle.com/code/rektwild/medical-student-performance-prediction-linreg) · [Source code](https://github.com/SefaCemTuran/medical-student-performance-1k-synthetic-dataset)
 
+## Selected Software Project
+
 ### [Komitehane](https://komitehane.com)
 
-An educational technology platform developing academic assessment and grade calculation tools for university students.
-
-[Website](https://komitehane.com) · [Source code](https://github.com/SefaCemTuran/komitehane)
+An educational technology platform developing academic assessment and grade calculation tools for university students. This project is presented as a product rather than an open-source research repository.
 
 ## Academic Engagement
 
