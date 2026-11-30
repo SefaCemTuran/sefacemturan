@@ -1,58 +1,92 @@
-# Sefa Cem Turan
+<!-- Research-focused profile | design references: awesome-github-profile-readme -->
+<p align="center">
+  <img src="./assets/research-header.svg" width="100%" alt="Sefa Cem Turan — Medicine × Computation. Medical AI, Computational Neuroscience, Biomedical Data Science and Open Science." />
+</p>
 
-**Medical Student | Medical AI | Computational Neuroscience | Open Science**
+<p align="center">
+  <a href="https://github.com/DenverCoder1/readme-typing-svg">
+    <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;size=17&amp;duration=3000&amp;pause=1400&amp;color=159A9C&amp;center=true&amp;vCenter=true&amp;width=560&amp;height=42&amp;lines=Exploring+the+brain+through+data;Building+reproducible+research;Connecting+medicine+and+machine+learning" alt="Exploring the brain through data · Building reproducible research · Connecting medicine and machine learning" />
+  </a>
+</p>
 
-University of Health Sciences (SBÜ) — Gülhane Faculty of Medicine, Ankara, Türkiye
+<p align="center">
+  <a href="https://www.kaggle.com/rektwild"><img src="https://img.shields.io/badge/Kaggle-127C9E?style=for-the-badge&amp;logo=kaggle&amp;logoColor=white" alt="Kaggle profile" /></a>
+  <a href="https://github.com/SefaCemTuran?tab=repositories"><img src="https://img.shields.io/badge/Research%20Repositories-243B53?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Repositories" /></a>
+  <a href="https://komitehane.com"><img src="https://img.shields.io/badge/Komitehane-147D75?style=for-the-badge&amp;logoColor=white" alt="Komitehane website" /></a>
+</p>
 
-I am a medical student interested in the intersection of medicine, artificial intelligence, and computational research. I explore how machine learning and data-driven methods can address biomedical questions, with an emphasis on rigorous evaluation, transparent methodology, and reproducibility.
+---
 
-## Research Interests
+## About me
 
-- Artificial intelligence in medicine and biomedical data science
-- Computational neuroscience and functional neuroimaging
-- Brain–computer interfaces and neural decoding
-- Machine learning and reproducible research
+I'm a medical student at the **University of Health Sciences — Gülhane Faculty of Medicine**, Ankara, Türkiye. I am interested in applying computational methods to biomedical questions, particularly at the intersection of neuroscience and artificial intelligence.
 
-## Research & Selected Projects
+My focus is on rigorous model evaluation, transparent methodology, and reproducible scientific workflows. I share research-oriented code and datasets here, while keeping proprietary software projects separate.
 
-### Visual Cortex and fMRI-Based Visual Stimulus Retrieval
+## Research interests
 
-Undergraduate research proposal investigating visual stimulus retrieval across functional regions of the human visual cortex using fMRI data, CLIP embeddings, and machine learning.
+| Field | Focus |
+| :--- | :--- |
+| **Computational neuroscience** | Functional neuroimaging, neural decoding |
+| **Medical AI** | Biomedical machine learning, model evaluation |
+| **Brain–computer interfaces** | Non-invasive neural signal analysis |
+| **Open science** | Reproducibility, transparent methods, open data |
 
-**Status:** Submitted to the TÜBİTAK 2209-A Undergraduate Research Projects Support Programme; funding decision pending.
+## Selected research & projects
 
-### [Medical Student Performance — Synthetic Dataset](https://github.com/SefaCemTuran/medical-student-performance-1k-synthetic-dataset)
+### 01 · Visual Cortex and fMRI-Based Visual Stimulus Retrieval
 
-An openly documented dataset of 1,000 simulated medical student records, designed for regression analysis, machine learning benchmarking, and reproducibility demonstrations. Includes a reproducible data generator and an accompanying linear regression notebook. The dataset is synthetic and does not represent empirical findings about actual students.
+![Status: Submitted](https://img.shields.io/badge/Status-Proposal%20submitted-986B2E?style=flat-square) ![Field: Neuroscience](https://img.shields.io/badge/Field-Neuroscience-147D75?style=flat-square)
 
-[Dataset on Kaggle](https://www.kaggle.com/datasets/rektwild/medical-student-performance-1k-synthetic-dataset) · [Analysis notebook](https://www.kaggle.com/code/rektwild/medical-student-performance-prediction-linreg) · [Source code](https://github.com/SefaCemTuran/medical-student-performance-1k-synthetic-dataset)
+An undergraduate research proposal comparing visual stimulus retrieval performance across functional regions of the visual cortex using fMRI data, CLIP embeddings, and machine learning.
 
-## Selected Software Project
+**Programme:** TÜBİTAK 2209-A Undergraduate Research Projects Support Programme · Funding decision pending.
 
-### [Komitehane](https://komitehane.com)
+### 02 · [Medical Student Performance — Synthetic Dataset](https://github.com/SefaCemTuran/medical-student-performance-1k-synthetic-dataset)
 
-An educational technology platform developing academic assessment and grade calculation tools for university students. This project is presented as a product rather than an open-source research repository.
+![Status: Public](https://img.shields.io/badge/Status-Public%20repository-147D75?style=flat-square) ![Records: 1000](https://img.shields.io/badge/Records-1%2C000%20synthetic-243B53?style=flat-square)
 
-## Academic Engagement
+A reproducible dataset-generation project for regression and educational data science, with documented methodology, tests, and an accompanying linear regression notebook. No actual student records were used; the dataset does not establish empirical or causal relationships.
 
-**Academic Unit Lead — GAIA, Gülhane Artificial Intelligence Community**
+**Explore:** [Repository](https://github.com/SefaCemTuran/medical-student-performance-1k-synthetic-dataset) · [Kaggle dataset](https://www.kaggle.com/datasets/rektwild/medical-student-performance-1k-synthetic-dataset) · [Analysis notebook](https://www.kaggle.com/code/rektwild/medical-student-performance-prediction-linreg)
 
-Contributing to student-led initiatives at the intersection of medicine, artificial intelligence, and academic research.
+## Technical toolkit
 
-## Technical Skills
+**Scientific computing & machine learning**
 
-| Area | Tools & Methods |
-| --- | --- |
-| Scientific computing | Python, NumPy, pandas |
-| Machine learning | scikit-learn, regression, model evaluation |
-| Research | Statistical analysis, reproducible workflows, open data |
-| Software engineering | TypeScript, JavaScript, Next.js, PostgreSQL, Git, Docker |
+![Python](https://img.shields.io/badge/Python-243B53?style=flat-square&logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-243B53?style=flat-square&logo=numpy&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-243B53?style=flat-square&logo=pandas&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-243B53?style=flat-square&logo=scikitlearn&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-243B53?style=flat-square&logo=jupyter&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-243B53?style=flat-square)
 
-## Research Opportunities
+**Software engineering & research infrastructure**
 
-I welcome opportunities to contribute to undergraduate research internships, laboratory placements, and interdisciplinary research collaborations in medical AI, computational neuroscience, and biomedical data science.
+![TypeScript](https://img.shields.io/badge/TypeScript-147D75?style=flat-square&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-147D75?style=flat-square&logo=javascript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-147D75?style=flat-square&logo=nextdotjs&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-147D75?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-147D75?style=flat-square&logo=docker&logoColor=white)
+![Git](https://img.shields.io/badge/Git-147D75?style=flat-square&logo=git&logoColor=white)
 
-## Profiles
+**Methods:** Regression · Statistical analysis · Model evaluation · Reproducible workflows
 
-[GitHub](https://github.com/SefaCemTuran) · [Kaggle](https://www.kaggle.com/rektwild)
+## Academic engagement & initiatives
+
+**Academic Unit Lead — GAIA, Gülhane Artificial Intelligence Community**  
+Contributing to student-led academic initiatives at the intersection of medicine and AI.
+
+**[Komitehane](https://komitehane.com) — Educational Technology Project**  
+A web platform providing academic assessment and grade calculation tools for university students. Presented as a product; its source code is not part of this research portfolio.
+
+---
+
+### Research opportunities
+
+I welcome undergraduate research internships, laboratory placements, and interdisciplinary collaborations in medical AI, computational neuroscience, and biomedical data science.
+
+<p align="center">
+  <a href="https://github.com/SefaCemTuran">GitHub</a> · <a href="https://www.kaggle.com/rektwild">Kaggle</a>
+</p>
 
