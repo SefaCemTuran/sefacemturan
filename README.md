@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sefa Cem Turan
 
-## Getting Started
+**Medical Student | Medical AI | Computational Neuroscience | Open Science**
 
-First, run the development server:
+University of Health Sciences (SBÜ) — Gülhane Faculty of Medicine, Ankara, Türkiye
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+I am a medical student interested in the intersection of medicine, artificial intelligence, and computational research. I explore how machine learning and data-driven methods can address biomedical questions, with an emphasis on rigorous evaluation, transparent methodology, and reproducibility.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Research Interests
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Artificial intelligence in medicine and biomedical data science
+- Computational neuroscience and functional neuroimaging
+- Brain–computer interfaces and neural decoding
+- Machine learning and reproducible research
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Research & Selected Projects
 
-## Learn More
+### Visual Cortex and fMRI-Based Visual Stimulus Retrieval
 
-To learn more about Next.js, take a look at the following resources:
+Undergraduate research proposal investigating visual stimulus retrieval across functional regions of the human visual cortex using fMRI data, CLIP embeddings, and machine learning.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Status:** Submitted to the TÜBİTAK 2209-A Undergraduate Research Projects Support Programme; funding decision pending.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### [Medical Student Performance — Synthetic Dataset](https://github.com/SefaCemTuran/medical-student-performance-1k-synthetic-dataset)
 
-## Deploy on Vercel
+An openly documented dataset of 1,000 simulated medical student records, designed for regression analysis, machine learning benchmarking, and reproducibility demonstrations. Includes a reproducible data generator and an accompanying linear regression notebook. The dataset is synthetic and does not represent empirical findings about actual students.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+[Dataset on Kaggle](https://www.kaggle.com/datasets/rektwild/medical-student-performance-1k-synthetic-dataset) · [Analysis notebook](https://www.kaggle.com/code/rektwild/medical-student-performance-prediction-linreg) · [Source code](https://github.com/SefaCemTuran/medical-student-performance-1k-synthetic-dataset)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### [Komitehane](https://komitehane.com)
+
+An educational technology platform developing academic assessment and grade calculation tools for university students.
+
+[Website](https://komitehane.com) · [Source code](https://github.com/SefaCemTuran/komitehane)
+
+## Academic Engagement
+
+**Academic Unit Lead — GAIA, Gülhane Artificial Intelligence Community**
+
+Contributing to student-led initiatives at the intersection of medicine, artificial intelligence, and academic research.
+
+## Technical Skills
+
+| Area | Tools & Methods |
+| --- | --- |
+| Scientific computing | Python, NumPy, pandas |
+| Machine learning | scikit-learn, regression, model evaluation |
+| Research | Statistical analysis, reproducible workflows, open data |
+| Software engineering | TypeScript, JavaScript, Next.js, PostgreSQL, Git, Docker |
+
+## Research Opportunities
+
+I welcome opportunities to contribute to undergraduate research internships, laboratory placements, and interdisciplinary research collaborations in medical AI, computational neuroscience, and biomedical data science.
+
+## Profiles
+
+[GitHub](https://github.com/SefaCemTuran) · [Kaggle](https://www.kaggle.com/rektwild)
+
