@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="244" viewBox="0 0 960 244" role="img" aria-labelledby="title desc">
+<title id="title">Sefa Cem Turan — Medicine × Computation</title>
+<desc id="desc">Dark navy research portfolio banner with an abstract neural network in teal and blue.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1426"/><stop offset="1" stop-color="#122a3c"/></linearGradient>
+ <linearGradient id="accent"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#5eead4"/></linearGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8ac6df" stroke-opacity=".09"/></pattern>
+ <radialGradient id="glow"><stop stop-color="#14b8a6" stop-opacity=".20"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="960" height="244" rx="14" fill="url(#bg)"/>
+<rect width="960" height="244" rx="14" fill="url(#grid)"/>
+<ellipse cx="766" cy="119" rx="175" ry="115" fill="url(#glow)"/>
+<g stroke="#73c8e7" stroke-width="1.15" fill="none" opacity=".43">
+<path d="M642 120L691 66 752 36 816 63 871 114 831 181 763 207 697 174Z M642 120L733 112 691 66 789 100 752 36 M697 174L733 112 789 100 816 63 M733 112L763 207 789 100 871 114 763 207 M789 100L831 181 697 174 M816 63L831 181 M871 114L914 56 M871 114L914 174 M642 120L605 65 M642 120L600 180"/>
+<path d="M691 66L697 174 M752 36L763 207 M733 112L871 114" stroke-dasharray="3 5"/>
+</g>
+<g fill="#7dd3fc"><circle cx="642" cy="120" r="4"/><circle cx="691" cy="66" r="4"/><circle cx="752" cy="36" r="4"/><circle cx="816" cy="63" r="4"/><circle cx="871" cy="114" r="5"/><circle cx="831" cy="181" r="4"/><circle cx="763" cy="207" r="4"/><circle cx="697" cy="174" r="4"/><circle cx="605" cy="65" r="2"/><circle cx="600" cy="180" r="2"/><circle cx="914" cy="56" r="2"/><circle cx="914" cy="174" r="2"/></g>
+<g fill="#5eead4"><circle cx="733" cy="112" r="7"/><circle cx="789" cy="100" r="6"/></g>
+<g stroke="#5eead4" fill="none" opacity=".4"><circle cx="733" cy="112" r="13"/><circle cx="789" cy="100" r="11"/></g>
+<rect x="46" y="43" width="42" height="3" rx="1.5" fill="url(#accent)"/>
+<text x="46" y="69" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="2.8" fill="#85d8df">MEDICINE × COMPUTATION</text>
+<text x="46" y="126" font-family="Arial,Helvetica,sans-serif" font-size="46" font-weight="700" fill="#f0f9ff">Sefa Cem Turan</text>
+<text x="48" y="163" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#bdccde">Medical AI · Computational Neuroscience</text>
+<text x="48" y="191" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#8daabd">Biomedical Data Science · Open Science</text>
+<rect x="46" y="218" width="868" height="1" fill="#8ac6df" opacity=".18"/>
+</svg>
