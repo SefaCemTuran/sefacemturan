@@ -19,6 +19,11 @@ I try to evaluate models carefully and to keep methods and code open enough that
 
 ### Current work
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SefaCemTuran/sefacemturan/room/school-dark.svg">
+  <img src="https://raw.githubusercontent.com/SefaCemTuran/sefacemturan/room/school-light.svg" width="100%" alt="Animated low-poly faculty building that follows my school day in Ankara time: I arrive at the lecture hall at 09:20, go to the cafeteria for lunch at 12:15, return to the lecture at 13:30 and leave at 16:45.">
+</picture>
+
 **Visual stimulus retrieval from fMRI across regions of the visual cortex**<br>
 <sub>Undergraduate research proposal, TÜBİTAK 2209-A. Funding decision pending.</sub>
 

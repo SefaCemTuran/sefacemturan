@@ -246,7 +246,7 @@ function sleepLoop(a, R, target, log) {
 
 // ---- background events (outside, phone, headlights) -----------------------------
 
-function ambient(a, R, env, kind, dur, log) {
+export function ambient(a, R, env, kind, dur, log) {
   const night = env.elev < -8;
   const day = env.elev > 2;
   const slots = [];

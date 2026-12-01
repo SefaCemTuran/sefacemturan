@@ -88,3 +88,28 @@ export function season(month) {
   if (month <= 8) return 'summer';
   return 'autumn';
 }
+
+// The faculty day. Times are local (Europe/Istanbul).
+export const SCHOOL = {
+  open: '08:30', // the lecturer and classmates are in, lights on
+  arrive: '09:20', // walks in through the glass doors to his seat
+  lunch: '12:15', // goes to the cafeteria
+  back: '13:30', // back to the lecture hall
+  leave: '16:45', // packs up and leaves
+  close: '17:30', // everyone has gone, lights off
+};
+
+export function schoolPhaseAt(m, s = SCHOOL, W = SCHEDULE.introWindow) {
+  const t = Object.fromEntries(Object.entries(s).map(([k, v]) => [k, toMin(v)]));
+  const afternoon = m >= t.back;
+  if (m < t.open || m >= t.close) return { state: 'closed', intro: null, afternoon };
+  if (m < t.arrive) return { state: 'waiting', intro: null, afternoon };
+  if (m < t.arrive + W) return { state: 'lecture', intro: 'arrive', afternoon };
+  if (m < t.lunch) return { state: 'lecture', intro: null, afternoon };
+  if (m < t.lunch + W) return { state: 'lunch', intro: 'toLunch', afternoon };
+  if (m < t.back) return { state: 'lunch', intro: null, afternoon };
+  if (m < t.back + W) return { state: 'lecture', intro: 'backToClass', afternoon };
+  if (m < t.leave) return { state: 'lecture', intro: null, afternoon };
+  if (m < t.leave + W) return { state: 'after', intro: 'leave', afternoon };
+  return { state: 'after', intro: null, afternoon };
+}
