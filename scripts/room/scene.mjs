@@ -32,7 +32,7 @@ export const P = {
   bedLie: { x: 806, y: 247 },
 };
 
-const COL = {
+export const COL = {
   wall: '#e9dcc6',
   base: '#d6c5a8',
   cut: '#454a63',
@@ -56,10 +56,10 @@ const COL = {
   slate: '#3d4256',
 };
 
-const g = (attrs, inner) => `<g ${attrs}>${inner}</g>`;
-const at = (x, y, inner, id) =>
+export const g = (attrs, inner) => `<g ${attrs}>${inner}</g>`;
+export const at = (x, y, inner, id) =>
   g(`transform="translate(${f1(x)} ${f1(y)})"`, id ? g(`id="${id}"`, inner) : inner);
-const rect = (x, y, w, h, fill, extra = '') =>
+export const rect = (x, y, w, h, fill, extra = '') =>
   `<path d="M${f1(x)} ${f1(y)}h${f1(w)}v${f1(h)}h${f1(-w)}Z" fill="${fill}"${extra ? ' ' + extra : ''}/>`;
 
 // ---- sky and the view outside ----------------------------------------------
@@ -89,7 +89,7 @@ export function skyColors(elev) {
 // How dark the room is with every light off, 0..~0.62.
 export const ambientDark = (elev) => Math.min(0.64, Math.max(0, (5 - elev) / 15) * 0.64);
 
-function outside(env) {
+export function outside(env) {
   const { elev, az, season, moon } = env;
   const day = Math.min(1, Math.max(0, (elev + 7) / 14));
   const [top, bot] = skyColors(elev);
@@ -183,7 +183,7 @@ function outside(env) {
   return { svg: g('clip-path="url(#win)"', s), top, bot, day };
 }
 
-function hexPts(cx, cy, r) {
+export function hexPts(cx, cy, r) {
   const p = [];
   for (let i = 0; i < 6; i++) {
     const a = (Math.PI / 3) * i + Math.PI / 6;
@@ -194,10 +194,10 @@ function hexPts(cx, cy, r) {
 
 // ---- static room -------------------------------------------------------------
 
-function backWall() {
-  const R = rng('wall');
-  const x0 = 38, x1 = 922, y0 = 34, y1 = 290;
-  const cols = 16, rows = 5;
+export function backWall({ x0 = 38, x1 = 922, y0 = 34, y1 = 290, color = COL.wall, seed = 'wall', baseColor = COL.base } = {}) {
+  const R = rng(seed);
+  const cols = Math.max(1, Math.round((x1 - x0) / 55)), rows = Math.max(1, Math.round((y1 - y0) / 51));
+  const mid = (x0 + x1) / 2, half = (x1 - x0) / 2 || 1;
   const pts = [];
   for (let j = 0; j <= rows; j++) {
     const row = [];
@@ -209,11 +209,11 @@ function backWall() {
     }
     pts.push(row);
   }
-  let s = rect(x0, y0, x1 - x0, y1 - y0, COL.wall);
+  let s = rect(x0, y0, x1 - x0, y1 - y0, color);
   const tri = (a, b, c) => {
     const cx = (a[0] + b[0] + c[0]) / 3, cy = (a[1] + b[1] + c[1]) / 3;
-    const edge = Math.max(Math.abs(cx - 480) / 480, 0) * 0.05 + ((cy - 34) / 256) * 0.03;
-    s += poly([a, b, c], shade(COL.wall, (R() - 0.5) * 0.07 - edge));
+    const edge = Math.max(Math.abs(cx - mid) / (half + 38), 0) * 0.05 + ((cy - y0) / (y1 - y0)) * 0.03;
+    s += poly([a, b, c], shade(color, (R() - 0.5) * 0.07 - edge));
   };
   for (let j = 0; j < rows; j++) {
     for (let i = 0; i < cols; i++) {
@@ -221,31 +221,30 @@ function backWall() {
       if ((i + j) % 2) { tri(a, b, c); tri(a, c, d); } else { tri(a, b, d); tri(b, c, d); }
     }
   }
-  s += rect(38, 281, 884, 9, COL.base) + rect(38, 281, 884, 1.5, shade(COL.base, 0.25));
+  if (baseColor) s += rect(x0, y1 - 9, x1 - x0, 9, baseColor) + rect(x0, y1 - 9, x1 - x0, 1.5, shade(baseColor, 0.25));
   return s;
 }
 
-function floor() {
-  const R = rng('floor');
-  const rows = [290, 300, 311, 323, 336];
-  let s = rect(38, 290, 884, 46, COL.floor[0]);
+export function floor({ x0 = 38, x1 = 922, colors = COL.floor, seed = 'floor', rows = [290, 300, 311, 323, 336], plank = [90, 110] } = {}) {
+  const R = rng(seed);
+  let s = rect(x0, rows[0], x1 - x0, rows[rows.length - 1] - rows[0], colors[0]);
   for (let r = 0; r < rows.length - 1; r++) {
-    let x = 38 - R() * 90;
-    while (x < 922) {
-      const w = 90 + R() * 110;
-      const a = Math.max(38, x), b = Math.min(922, x + w);
-      const c = shade(COL.floor[Math.floor(R() * COL.floor.length)], (R() - 0.5) * 0.06);
+    let x = x0 - R() * plank[0];
+    while (x < x1) {
+      const w = plank[0] + R() * plank[1];
+      const a = Math.max(x0, x), b = Math.min(x1, x + w);
+      const c = shade(colors[Math.floor(R() * colors.length)], (R() - 0.5) * 0.06);
       s += poly([[a, rows[r]], [b, rows[r]], [b, rows[r + 1]], [a, rows[r + 1]]], c);
       s += poly([[a, rows[r]], [Math.min(b, a + 26), rows[r]], [a, rows[r + 1]]], shade(c, 0.04));
-      if (b < 922) s += rect(b - 0.6, rows[r], 1.2, rows[r + 1] - rows[r], shade(c, -0.25));
+      if (b < x1) s += rect(b - 0.6, rows[r], 1.2, rows[r + 1] - rows[r], shade(c, -0.25));
       x += w;
     }
-    s += rect(38, rows[r + 1] - 0.7, 884, 1.2, shade(COL.floor[1], -0.28), 'opacity=".55"');
+    s += rect(x0, rows[r + 1] - 0.7, x1 - x0, 1.2, shade(colors[1] || colors[0], -0.28), 'opacity=".55"');
   }
   return s;
 }
 
-function shell(theme) {
+export function shell(theme) {
   const cut = COL.cut;
   const s =
     facets([[20, 14], [940, 14], [922, 34], [38, 34]], cut, { k: 0.08 }) +
@@ -296,7 +295,7 @@ function radiator() {
   return s;
 }
 
-function plant(x, base) {
+export function plant(x, base) {
   let s = facets([[x - 13, base - 24], [x + 13, base - 24], [x + 10, base], [x - 10, base]], COL.pot, { k: 0.18 });
   s += rect(x - 14, base - 27, 28, 4, shade(COL.pot, -0.12));
   const leaves = [
