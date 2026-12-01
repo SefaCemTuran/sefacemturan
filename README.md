@@ -3,6 +3,11 @@
   <img src="./assets/header-light.svg" width="100%" alt="Sefa Cem Turan. Gülhane Faculty of Medicine, University of Health Sciences, Ankara. Computational neuroscience, medical AI, biomedical data science.">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/ecg-dark.svg">
+  <img src="./assets/ecg-light.svg" width="100%" alt="Animated ECG trace showing a normal sinus rhythm.">
+</picture>
+
 I'm a medical student at Gülhane Faculty of Medicine (University of Health Sciences) in Ankara. I'm interested in applying computational methods to biomedical questions, mostly where neuroscience and machine learning meet: functional neuroimaging, neural decoding and non-invasive brain–computer interfaces.
 
 I try to evaluate models carefully and to keep methods and code open enough that someone else could rerun the work. This profile is for research code and datasets; my proprietary software projects are kept separate.
