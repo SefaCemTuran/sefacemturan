@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="312" viewBox="0 0 960 312" role="img" aria-labelledby="title desc">
+<title id="title">Fig. 2 — fMRI-based visual stimulus retrieval, schematic</title>
+<desc id="desc">Six-stage schematic: visual stimuli, fMRI responses in visual cortex, functional regions of interest, a machine-learning mapping model per region, a shared CLIP embedding space, and retrieval with comparison across regions. A second branch sends the stimulus images through the CLIP image encoder to produce candidate embeddings.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1426"/><stop offset="1" stop-color="#122a3c"/></linearGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8ac6df" stroke-opacity=".07"/></pattern>
+ <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#73c8e7"/></marker>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+ .t{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+ .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+ .box{fill:#0f2034;stroke:#8ac6df;stroke-opacity:.35}
+ .box.hi{stroke:#5eead4;stroke-opacity:.9}
+ .step{font-size:11px;font-weight:700;fill:#5eead4;letter-spacing:1px}
+ .ttl{font-size:14px;font-weight:700;fill:#f0f9ff}
+ .sub{font-size:11.5px;fill:#8daabd}
+ .wire{fill:none;stroke:#73c8e7;stroke-width:1.3;stroke-opacity:.7}
+ .wire.d{stroke-dasharray:4 4}
+ .pkt{fill:none;stroke:#ccfbf1;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1.5 98.5;stroke-dashoffset:1.5;filter:url(#soft);animation:go 5s linear infinite}
+ .pkt.b{stroke:#fecaca;animation-delay:1.2s}
+ @keyframes go{to{stroke-dashoffset:-98.5}}
+ .chip{fill:#13314a;stroke:#5eead4;stroke-opacity:.5}
+ @media (prefers-reduced-motion:reduce){.pkt{animation:none;opacity:0}}
+</style>
+
+<rect width="960" height="312" rx="14" fill="url(#bg)"/>
+<rect width="960" height="312" rx="14" fill="url(#grid)"/>
+
+<text class="t" x="40" y="40" font-size="12" font-weight="700" letter-spacing="2.6" fill="#85d8df">FIG. 2 · PROPOSED PIPELINE (SCHEMATIC)</text>
+<rect x="660" y="24" width="258" height="24" rx="12" fill="#2a2216" stroke="#d6a45c" stroke-opacity=".6"/>
+<text class="m" x="789" y="40" font-size="11" fill="#f3c98b" text-anchor="middle">TÜBİTAK 2209-A · proposal submitted</text>
+
+<!-- signal packets travel under the boxes and show in the gaps -->
+<path class="pkt" pathLength="100" d="M104 128H854"/>
+<path class="pkt b" pathLength="100" d="M104 178V236H704V178"/>
+
+<!-- main chain wires -->
+<g class="wire">
+ <path d="M168 128H186" marker-end="url(#ah)"/><path d="M318 128H336" marker-end="url(#ah)"/><path d="M468 128H486" marker-end="url(#ah)"/><path d="M618 128H636" marker-end="url(#ah)"/><path d="M768 128H786" marker-end="url(#ah)"/>
+</g>
+<path class="wire d" d="M104 178V236H704V182" marker-end="url(#ah)"/>
+<rect x="250" y="228" width="308" height="16" fill="#0f1f31"/>
+<text class="m" x="404" y="240" font-size="10.5" fill="#fca5a5" text-anchor="middle" letter-spacing=".4">same images → CLIP image encoder → candidates</text>
+
+<!-- stages -->
+<g class="t">
+ <rect class="box" x="40" y="76" width="128" height="102" rx="10"/>
+ <text class="m step" x="54" y="98">01</text>
+ <text class="ttl" x="54" y="124">Visual stimuli</text>
+ <text class="sub" x="54" y="144">images viewed</text><text class="sub" x="54" y="160">in the scanner</text>
+
+ <rect class="box" x="190" y="76" width="128" height="102" rx="10"/>
+ <text class="m step" x="204" y="98">02</text>
+ <text class="ttl" x="204" y="124">fMRI</text>
+ <text class="sub" x="204" y="144">BOLD responses</text><text class="sub" x="204" y="160">in visual cortex</text>
+
+ <rect class="box hi" x="340" y="76" width="128" height="102" rx="10"/>
+ <text class="m step" x="354" y="98">03</text>
+ <text class="ttl" x="354" y="124">Functional ROIs</text>
+ <g class="m" font-size="9.5" fill="#ccfbf1">
+  <rect class="chip" x="354" y="140" width="32" height="18" rx="4"/><text x="370" y="153" text-anchor="middle">ROI₁</text>
+  <rect class="chip" x="390" y="140" width="32" height="18" rx="4"/><text x="406" y="153" text-anchor="middle">ROI₂</text>
+  <text x="436" y="153" text-anchor="middle" fill="#8daabd" font-family="Helvetica,Arial,sans-serif" font-size="13">…</text>
+ </g>
+
+ <rect class="box" x="490" y="76" width="128" height="102" rx="10"/>
+ <text class="m step" x="504" y="98">04</text>
+ <text class="ttl" x="504" y="124">Mapping model</text>
+ <text class="sub" x="504" y="144">ML, fitted per ROI</text><text class="sub" x="504" y="160">voxels → vector</text>
+
+ <rect class="box" x="640" y="76" width="128" height="102" rx="10"/>
+ <text class="m step" x="654" y="98">05</text>
+ <text class="ttl" x="654" y="124">CLIP space</text>
+ <text class="sub" x="654" y="144">shared image</text><text class="sub" x="654" y="160">embedding space</text>
+
+ <rect class="box hi" x="790" y="76" width="128" height="102" rx="10"/>
+ <text class="m step" x="804" y="98">06</text>
+ <text class="ttl" x="804" y="124">Retrieval</text>
+ <text class="sub" x="804" y="144">rank candidates,</text><text class="sub" x="804" y="160">compare ROIs</text>
+</g>
+
+<line x1="40" y1="266" x2="918" y2="266" stroke="#8ac6df" stroke-opacity=".15"/>
+<text class="t" x="40" y="290" font-size="13"><tspan font-weight="700" fill="#5eead4">Research question  </tspan><tspan fill="#c3d2e3">How does stimulus-retrieval performance differ across functional regions of the visual cortex?</tspan></text>
+</svg>
