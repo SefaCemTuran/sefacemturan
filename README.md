@@ -5,7 +5,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/ecg-dark.svg">
-  <img src="./assets/ecg-light.svg" width="100%" alt="Animated ECG trace showing a normal sinus rhythm.">
+  <img src="./assets/ecg-light.svg" width="100%" alt="Animated ECG: a pen sweeps a normal sinus rhythm and the trace fades out behind it.">
 </picture>
 
 I'm a medical student at Gülhane Faculty of Medicine (University of Health Sciences) in Ankara. I'm interested in applying computational methods to biomedical questions, mostly where neuroscience and machine learning meet: functional neuroimaging, neural decoding and non-invasive brain–computer interfaces.
