@@ -91,25 +91,40 @@ export function season(month) {
 
 // The faculty day. Times are local (Europe/Istanbul).
 export const SCHOOL = {
-  open: '08:30', // the lecturer and classmates are in, lights on
-  arrive: '09:20', // walks in through the glass doors to his seat
-  lunch: '12:15', // goes to the cafeteria
-  back: '13:30', // back to the lecture hall
-  leave: '16:45', // packs up and leaves
-  close: '17:30', // everyone has gone, lights off
+  open: '08:30', // the lecturer and classmates are in the hall, lights on
+  arrive: '09:20', // walks into the lecture hall and takes his seat
+  lunch: '12:15', // leaves the hall for the cafeteria
+  back: '13:30', // leaves the cafeteria and returns to the hall
+  leave: '16:45', // packs up and leaves the hall
+  close: '17:30', // the hall is empty and dark
 };
+// Cafeteria hours: staff from `prep`, lunch service from `open` to `close`.
+export const CAFE = { prep: '07:30', open: '11:30', close: '14:30', shut: '17:00' };
 
-export function schoolPhaseAt(m, s = SCHOOL, W = SCHEDULE.introWindow) {
-  const t = Object.fromEntries(Object.entries(s).map(([k, v]) => [k, toMin(v)]));
-  const afternoon = m >= t.back;
-  if (m < t.open || m >= t.close) return { state: 'closed', intro: null, afternoon };
-  if (m < t.arrive) return { state: 'waiting', intro: null, afternoon };
-  if (m < t.arrive + W) return { state: 'lecture', intro: 'arrive', afternoon };
-  if (m < t.lunch) return { state: 'lecture', intro: null, afternoon };
-  if (m < t.lunch + W) return { state: 'lunch', intro: 'toLunch', afternoon };
-  if (m < t.back) return { state: 'lunch', intro: null, afternoon };
-  if (m < t.back + W) return { state: 'lecture', intro: 'backToClass', afternoon };
-  if (m < t.leave) return { state: 'lecture', intro: null, afternoon };
-  if (m < t.leave + W) return { state: 'after', intro: 'leave', afternoon };
-  return { state: 'after', intro: null, afternoon };
+const minutes = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, toMin(v)]));
+
+// The lecture hall.
+export function hallPhaseAt(m, s = SCHOOL, W = SCHEDULE.introWindow) {
+  const t = minutes(s);
+  if (m < t.open || m >= t.close) return { state: 'closed', intro: null };
+  if (m < t.arrive) return { state: 'waiting', intro: null };
+  if (m < t.arrive + W) return { state: 'lecture', intro: 'arrive' };
+  if (m < t.lunch) return { state: 'lecture', intro: null };
+  if (m < t.lunch + W) return { state: 'break', intro: 'toLunch' };
+  if (m < t.back) return { state: 'break', intro: null };
+  if (m < t.back + W) return { state: 'lecture', intro: 'back' };
+  if (m < t.leave) return { state: 'lecture', intro: null };
+  if (m < t.leave + W) return { state: 'after', intro: 'leave' };
+  return { state: 'after', intro: null };
+}
+
+// The cafeteria.
+export function cafePhaseAt(m, s = SCHOOL, c = CAFE, W = SCHEDULE.introWindow) {
+  const t = minutes(s), k = minutes(c);
+  if (m < k.prep || m >= k.shut) return { state: 'closed', intro: null };
+  if (m >= t.lunch && m < t.lunch + W) return { state: 'lunch', intro: 'enter' };
+  if (m >= t.lunch && m < t.back) return { state: 'lunch', intro: null };
+  if (m >= t.back && m < t.back + W) return { state: 'open', intro: 'exit' };
+  if (m >= k.open && m < k.close) return { state: 'open', intro: null };
+  return { state: 'quiet', intro: null };
 }

@@ -1,9 +1,9 @@
 name: Room scene
 
-# Re-renders the animated scenes in the README (his room and the faculty) for
-# the current time in Ankara and publishes them to the `room` branch, which
-# the README links to. The branch only ever holds the generated SVGs in a
-# single commit.
+# Re-renders the animated scenes in the README (his room, the lecture hall and
+# the cafeteria) for the current time in Ankara and publishes them to the
+# `room` branch, which the README links to. The branch only ever holds the
+# generated SVGs in a single commit.
 on:
   schedule:
     - cron: "3-59/10 * * * *"
@@ -43,6 +43,6 @@ jobs:
           git init -q -b room
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add room-light.svg room-dark.svg school-light.svg school-dark.svg
+          git add room-light.svg room-dark.svg hall-light.svg hall-dark.svg cafeteria-light.svg cafeteria-dark.svg
           git commit -q -m "Render room scene"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:room

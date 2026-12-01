@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Renders the two scenes for the current time in Ankara (or --at):
 //   <out>/room-light.svg, <out>/room-dark.svg     his room at home
-//   <out>/school-light.svg, <out>/school-dark.svg the faculty
+//   <out>/hall-light.svg, <out>/hall-dark.svg     the lecture hall
+//   <out>/cafeteria-light.svg, ...-dark.svg       the faculty cafeteria
 //
 //   node scripts/room/render.mjs --out dist
-//   node scripts/room/render.mjs --out /tmp/x --at 2026-12-01T17:05 --scene school --verbose
+//   node scripts/room/render.mjs --out /tmp/x --at 2026-12-01T12:20 --scene hall --verbose
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,9 +13,12 @@ import { compile, rng } from './engine.mjs';
 import { RIG_ELEMENTS, RIG_CSS, rigSVG, rigElements, makeRig } from './rig.mjs';
 import { W, H, SCENE_ELEMENTS, sceneCSS, sceneSVG, defs, ambientDark } from './scene.mjs';
 import { buildStory, NEEDS_LIGHT } from './story.mjs';
-import { SCHOOL_ELEMENTS, SCHOOL_CSS, schoolSVG, PAL } from './school.mjs';
-import { buildSchool, presence } from './school-story.mjs';
-import { localParts, phaseAt, schoolPhaseAt, sunPosition, moonPhase, season, SCHEDULE } from './time.mjs';
+import { PAL, PEOPLE_CSS } from './campus.mjs';
+import { HALL_ELEMENTS, hallSVG } from './hall.mjs';
+import { buildHall, hallPresence } from './hall-story.mjs';
+import { CAFE_ELEMENTS, cafeSVG } from './cafeteria.mjs';
+import { buildCafe, cafePresence } from './cafeteria-story.mjs';
+import { localParts, phaseAt, hallPhaseAt, cafePhaseAt, sunPosition, moonPhase, season, SCHEDULE } from './time.mjs';
 
 function args(argv) {
   const o = {};
@@ -28,7 +32,7 @@ function args(argv) {
 
 const opt = args(process.argv.slice(2));
 const out = opt.out || 'dist';
-const scenes = opt.scene && opt.scene !== 'all' ? [opt.scene] : ['home', 'school'];
+const scenes = opt.scene && opt.scene !== 'all' ? [opt.scene] : ['home', 'hall', 'cafeteria'];
 // --at is local Ankara time (UTC+3 all year).
 const now = opt.at ? new Date(`${opt.at}${/[zZ]|[+-]\d\d:?\d\d$/.test(opt.at) ? '' : '+03:00'}`) : new Date();
 if (Number.isNaN(now.getTime())) throw new Error(`bad --at value: ${opt.at}`);
@@ -109,30 +113,61 @@ if (scenes.includes('home')) {
   report('room  ', phase, story, css);
 }
 
-// ---- school ------------------------------------------------------------------------------
+// ---- faculty: lecture hall and cafeteria ------------------------------------------------
 
-if (scenes.includes('school')) {
-  const phase = schoolPhaseAt(minute);
-  const story = buildSchool(phase, baseEnv, rng(`${opt.seed || slot}-school`));
-  const els = [...rigElements(''), ...rigElements('L', { frontal: false, pack: false }), ...SCHOOL_ELEMENTS];
-  const css = compile(els, story.intro, story.introDur, story.loop, story.loopDur);
+// He walks between the two scenes; the one he arrives in waits until he has
+// left the other, plus a few seconds for the corridor.
+const CORRIDOR = 5;
+const hallPhase = hallPhaseAt(minute), cafePhase = cafePhaseAt(minute);
+const seed = (name) => rng(`${opt.seed || slot}-${name}`);
+let hall = null, cafe = null;
+if (hallPhase.intro === 'back') {
+  cafe = buildCafe(cafePhase, baseEnv, seed('cafeteria'));
+  hall = buildHall(hallPhase, baseEnv, seed('hall'), { delay: (cafe.gone ?? 0) + CORRIDOR });
+} else {
+  hall = buildHall(hallPhase, baseEnv, seed('hall'));
+  cafe = buildCafe(cafePhase, baseEnv, seed('cafeteria'), { delay: (hall.gone ?? 0) + CORRIDOR });
+}
+
+if (scenes.includes('hall')) {
+  const els = [...rigElements(''), ...rigElements('L', { frontal: false, pack: false }), ...HALL_ELEMENTS];
+  const css = compile(els, hall.intro, hall.introDur, hall.loop, hall.loopDur);
   const DOING = {
-    closed: 'The faculty is closed for the night',
+    closed: 'The lecture hall is empty and dark',
     waiting: 'The lecturer is getting ready before Sefa arrives',
-    lecture: 'Sefa is in the lecture hall, listening and taking notes',
-    lunch: 'Sefa is having lunch in the cafeteria',
+    lecture: 'Sefa is in the lecture, listening and taking notes',
+    break: 'Lunch break; Sefa has gone to the cafeteria and left his things at his seat',
     after: 'Sefa has left for home',
   };
   const INTRO = {
-    arrive: 'Sefa walks in through the glass doors and takes his seat in the lecture hall',
-    toLunch: 'The lecture breaks for lunch and Sefa walks to the cafeteria for a tray of food',
-    backToClass: 'Sefa finishes lunch, returns the tray and walks back to his seat',
+    arrive: 'Sefa walks into the lecture hall and takes his seat',
+    toLunch: 'The lecture breaks for lunch and Sefa walks out to the cafeteria',
+    back: 'Sefa comes back from lunch and sits down for the afternoon lecture',
     leave: 'The lecture ends and Sefa packs up and leaves',
   };
-  const label = `A low-poly faculty building at ${hhmm} in Ankara. ${phase.intro ? INTRO[phase.intro] : DOING[phase.state]}.`;
+  const label = `A low-poly lecture hall at ${hhmm} in Ankara. ${hallPhase.intro ? INTRO[hallPhase.intro] : DOING[hallPhase.state]}.`;
   const lecturer = makeRig({ p: 'L', c: PAL.lecturer, frontal: false, hair: 'bald', glasses: true });
-  write('school', label,
-    (env) => `${defs(env)}<style>${RIG_CSS}\n${sceneCSS(env)}\n${SCHOOL_CSS}\n${css}</style>`,
-    (env) => schoolSVG(env, { sefa: rigSVG(), lecturer, who: presence(phase) }));
-  report('school', phase, story, css);
+  write('hall', label,
+    (env) => `${defs(env)}<style>${RIG_CSS}\n${sceneCSS(env)}\n${PEOPLE_CSS}\n${css}</style>`,
+    (env) => hallSVG(env, { sefa: rigSVG(), lecturer, who: hallPresence(hallPhase) }));
+  report('hall  ', hallPhase, hall, css);
+}
+
+if (scenes.includes('cafeteria')) {
+  const css = compile([...rigElements(''), ...CAFE_ELEMENTS], cafe.intro, cafe.introDur, cafe.loop, cafe.loopDur);
+  const DOING = {
+    closed: 'The cafeteria is closed',
+    quiet: 'The cafeteria is quiet between meals',
+    open: 'Lunch is being served; Sefa is not here',
+    lunch: 'Sefa is having lunch with a friend',
+  };
+  const INTRO = {
+    enter: 'Sefa comes in from the lecture, takes a tray, gets served and sits down to eat',
+    exit: 'Sefa finishes lunch, returns his tray and heads back to the lecture hall',
+  };
+  const label = `A low-poly faculty cafeteria at ${hhmm} in Ankara. ${cafePhase.intro ? INTRO[cafePhase.intro] : DOING[cafePhase.state]}.`;
+  write('cafeteria', label,
+    (env) => `${defs(env)}<style>${RIG_CSS}\n${sceneCSS(env)}\n${PEOPLE_CSS}\n${css}</style>`,
+    (env) => cafeSVG(env, { sefa: rigSVG(), who: cafePresence(cafePhase) }));
+  report('cafe  ', cafePhase, cafe, css);
 }

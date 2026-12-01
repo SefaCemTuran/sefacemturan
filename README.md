@@ -20,8 +20,13 @@ I try to evaluate models carefully and to keep methods and code open enough that
 ### Current work
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SefaCemTuran/sefacemturan/room/school-dark.svg">
-  <img src="https://raw.githubusercontent.com/SefaCemTuran/sefacemturan/room/school-light.svg" width="100%" alt="Animated low-poly faculty building that follows my school day in Ankara time: I arrive at the lecture hall at 09:20, go to the cafeteria for lunch at 12:15, return to the lecture at 13:30 and leave at 16:45.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SefaCemTuran/sefacemturan/room/hall-dark.svg">
+  <img src="https://raw.githubusercontent.com/SefaCemTuran/sefacemturan/room/hall-light.svg" width="100%" alt="Animated low-poly lecture hall that follows my school day in Ankara time: I take my seat at 09:20, leave for lunch at 12:15, come back at 13:30 and leave at 16:45.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SefaCemTuran/sefacemturan/room/cafeteria-dark.svg">
+  <img src="https://raw.githubusercontent.com/SefaCemTuran/sefacemturan/room/cafeteria-light.svg" width="100%" alt="Animated low-poly faculty cafeteria: I come in for lunch at 12:15, get a tray of food and eat with a friend until 13:30.">
 </picture>
 
 **Visual stimulus retrieval from fMRI across regions of the visual cortex**<br>
