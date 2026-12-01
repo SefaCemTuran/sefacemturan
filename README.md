@@ -10,6 +10,11 @@
 
 I'm a medical student at Gülhane Faculty of Medicine (University of Health Sciences) in Ankara. I'm interested in applying computational methods to biomedical questions, mostly where neuroscience and machine learning meet: functional neuroimaging, neural decoding and non-invasive brain–computer interfaces.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SefaCemTuran/sefacemturan/room/room-dark.svg">
+  <img src="https://raw.githubusercontent.com/SefaCemTuran/sefacemturan/room/room-light.svg" width="100%" alt="Animated low-poly room that follows my day in Ankara time: I leave for school at 09:00, come back at 17:00 to study at the desk, and go to bed at 22:00.">
+</picture>
+
 I try to evaluate models carefully and to keep methods and code open enough that someone else could rerun the work. This profile is for research code and datasets; my proprietary software projects are kept separate.
 
 ### Current work

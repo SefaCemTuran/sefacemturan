@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# room scene renders (published by .github/workflows/room.yml)
+/dist

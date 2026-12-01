@@ -1,0 +1,47 @@
+name: Room scene
+
+# Re-renders the animated room in the README for the current time in Ankara
+# and publishes it to the `room` branch, which the README links to. The branch
+# only ever holds the two generated SVGs in a single commit.
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/room/**"
+      - ".github/workflows/room.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: room-scene
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Render the room
+        run: node scripts/room/render.mjs --out dist --verbose
+
+      - name: Publish to the room branch
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b room
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add room-light.svg room-dark.svg
+          git commit -q -m "Render room scene"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:room
